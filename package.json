@@ -30,6 +30,7 @@
     "three": "0.186.1"
   },
   "keywords": [
+    "a3js",
     "img2threejs",
     "threejs",
     "image-to-3d",
@@ -42,10 +43,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/img2threejs/img2threejs.git"
+    "url": "git+https://github.com/aswaa006/A3JS.git"
   },
   "bugs": {
-    "url": "https://github.com/img2threejs/img2threejs/issues"
+    "url": "https://github.com/aswaa006/A3JS/issues"
   },
-  "homepage": "https://github.com/img2threejs/img2threejs#readme"
+  "homepage": "https://github.com/aswaa006/A3JS#readme"
 }
