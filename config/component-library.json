@@ -1,0 +1,12 @@
+{
+  "kind": "a3js.component-library-config",
+  "version": 1,
+  "repository": "https://github.com/aswaa006/A3JS-components.git",
+  "package": "@a3js/components",
+  "expectedMajorVersion": 1,
+  "expectedVersion": "1.0.0",
+  "mountPath": "components",
+  "localSiblingPaths": ["../A3JS-components", "../img2threejs-components"],
+  "registryRelativePaths": ["registry/registry.json", "registry.json"],
+  "schemaRelativePaths": ["schemas/manifest.schema.json", "manifest.schema.json"]
+}

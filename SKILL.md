@@ -514,3 +514,69 @@ Entry points: `forge/stage4_review/render_bridge.py` and `scripts/capture_threej
 - **Implementation**: the above briefly, then edit code; verify by typecheck/build + screenshot.
 - **Not feasible**: name the blocker, ask for more views / cleaner image / accepted stylization /
   a narrower target. "This cannot reach the requested fidelity from this image" is a valid result.
+
+---
+
+## Dual-Mode Selection (Mode A: Object vs Mode B: Complete Scene)
+
+All original instructions above govern **Mode A (Individual Object Generation)** and remain
+authoritative and unchanged.
+
+### Workspace & Mode Execution Sequence (Mandatory)
+
+```text
+USER REQUEST / REFERENCE IMAGES
+            |
+            v
+IDENTIFY DEVELOPER WORKSPACE (<owner>)
+            |
+            v
+CHECK workspaces/<owner>/ EXISTS
+       +----+----+
+       |         |
+      YES        NO -> python3 scripts/workspace-init/create_workspace.py --owner <owner>
+       |         |
+       +----+----+
+            |
+            v
+DETERMINE MODE A / MODE B
+            |
+            v
+IDENTIFY OR CREATE workspaces/<owner>/projects/<project>/
+            |
+            v
+LOAD APPROPRIATE MODE SKILL (modes/mode-a/ or modes/mode-b/)
+            |
+            v
+RUN SHARED CORE GENERATION PIPELINE (forge/ or forge/scene/)
+            |
+            v
+SAVE OUTPUT IN ACTIVE PROJECT -> VALIDATE & PREVIEW (runtime/server/preview-server.mjs)
+```
+
+Follow [`AGENTS.md`](AGENTS.md#automatic-workspace-and-project-initialisation) to run workspace and
+project creation automatically before starting Mode A or Mode B generation. Never bypass
+workspace isolation or write new user projects into `work/`.
+
+### Mode Routing Rules
+
+- **Mode A — Individual Object Generation**: Activate when the user requests an individual object
+  ("object", "model of this chair", "single-image procedural entry"). Run the original staged
+  `procedural-generic` / `procedural-character` workflow (`forge/state.py` + `forge/next.py`).
+  Never invoke complete-scene reconstruction unnecessarily.
+- **Mode B — Complete Scene / Environment Generation**: Activate when the user requests a
+  "complete scene", "room", "environment", "living room", "office", "laboratory", "classroom",
+  "shop", or equivalent bounded architectural space from one or more photographs.
+  Read [`docs/SCENE_MODE.md`](docs/SCENE_MODE.md) and follow the staged Mode B contracts:
+  1. [`grimoire/scene/multi_view_intake.md`](grimoire/scene/multi_view_intake.md) — multi-view intake,
+     **camera registration before spatial reconstruction**, and cross-view physical object identity.
+  2. [`grimoire/scene/architecture_pipeline.md`](grimoire/scene/architecture_pipeline.md) —
+     `ArchitectureSculptSpec` and the 8-stage architectural sculpting workflow.
+  3. **Mode A Per-Object Engine** — every unique physical object in the scene runs through the
+     full original Mode A staged pipeline under `assets/<object-id>/`.
+  4. [`grimoire/scene/lighting_and_assembly.md`](grimoire/scene/lighting_and_assembly.md) —
+     `EnvironmentLightingSpec`, dependency-aware modular assembly (`forge/scene/asset_manager.py`,
+     `forge/scene/assemble_scene.py`), geometry-aware spatial validation (`forge/scene/validate_spatial.py`),
+     and multi-view visual verification.
+- **Ambiguity**: Do not assume multiple photographs are separate objects. If the intended mode is
+  genuinely ambiguous, ask the user before starting; do not impose unnecessary forms.

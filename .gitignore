@@ -47,6 +47,8 @@ assets/*
 openspec/
 /runtime/*
 !/runtime/scripts/
+!/runtime/server/
+!/runtime/character-controller/
 /runtime/scripts/*
 !/runtime/scripts/export_mesh_geometry.mjs
 !/runtime/scripts/export_mesh_buffers.mjs
@@ -61,10 +63,7 @@ openspec/
 # Shipping them in the skill package costs size and maintenance for reference nobody executes.
 docs/research/
 
-# Per-subject tuning artifacts: sculpt specs, assessments, feedback plans and comparison renders
-# for one character or object. Same reasoning as .screenshot/ above -- they are outputs of a tuning
-# session, never inputs to a build, and they carry multi-megabyte PNGs. Tuning ships with the
-# stable release, not with a beta of the scripts.
+# Legacy tuning directory (retired in favor of workspaces/ + components/)
 work/
 
 # Per-subject authoring prompts. Same class as work/ -- one subject's brief, never an input to a
@@ -98,6 +97,61 @@ docs/PR_DISTILLED.md
 /di.json
 /object-sculpt-spec.json
 /reference-camera.json
+
+# ==============================================================================
+# Isolated Developer Workspaces, Local Archives & Private Inputs
+# ==============================================================================
+
+# Local developer workspaces (keep shared onboarding README tracked)
+/workspaces/*/
+!/workspaces/README.md
+
+# Local archives and experimental projects
+/archive/
+
+# Private reference and input image directories (never blanket-ignore *.png/*.jpg)
+**/references/
+**/reference-images/
+**/reference_images/
+**/input-images/
+**/input_images/
+**/source-images/
+**/source_images/
+**/raw-images/
+**/raw_images/
+
+# Temporary renders and debug outputs
+**/temp-renders/
+**/temporary-renders/
+**/screenshots/
+**/captures/
+**/debug-output/
+**/debug-output-*/
+
+# Local caches & virtual environments
+**/.cache/
+**/cache/
+**/*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+dist/
+.npm/
+
+# Local environment files and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# Windows OS metadata
+Thumbs.db
+Desktop.ini
 /detail-inventory/
 /material-evidence/
 /src/

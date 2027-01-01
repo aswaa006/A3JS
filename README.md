@@ -2,9 +2,11 @@
 
 <img src="assets/logo.svg" width="112" height="104" alt="img2threejs logo" />
 
-# img2threejs
+# A3JS (formerly img2threejs)
 
-**Build editable Three.js models from a single photo.**
+**Build editable procedural Three.js 3D objects, characters, rooms, and complete environments from photographs.**
+
+> Official Ecosystem: **A3JS** (`https://github.com/aswaa006/A3JS`) · **A3JS-components** (`https://github.com/aswaa006/A3JS-components`) · **A3JS-platform** (`https://github.com/aswaa006/A3JS-platform`)
 
 For the highest quality, we recommend **native procedural Three.js**. Refine the shape and materials of each part in code, without a mesh provider or Jev. [Try it with one photo](#try-it-with-one-photo).
 
@@ -79,6 +81,22 @@ Attach a weapon reference image to an agent with img2threejs installed and paste
 ```text
 Create a detailed 3D warhammer from this reference. Give it a devastating thunder ultimate with branching lightning, a ground-shattering impact, flying debris, volumetric dust, and cinematic sound effects. Make it feel like a legendary AAA weapon. Keep it interactive and optimized for mobile.
 ```
+
+### Generate Antigravity Prompts with ChatGPT
+
+If you want ChatGPT to turn your reference photos into a complete, `img2threejs`-aligned Antigravity prompt before execution:
+
+1. Upload the single master file [`IMG2THREEJS_CHATGPT_MASTER_INSTRUCTIONS.md`](IMG2THREEJS_CHATGPT_MASTER_INSTRUCTIONS.md) to a **ChatGPT Project** or **Custom GPT** (one-time setup).
+2. For every new task, simply upload your reference photograph(s) — ChatGPT automatically detects **Mode A** (object/character) or **Mode B** (complete room/environment) and outputs one copy-pasteable prompt.
+3. Attach the **same original photographs** in Google Antigravity and paste the generated prompt so Antigravity executes the `img2threejs` pipeline.
+
+See [`CHATGPT_SETUP.md`](CHATGPT_SETUP.md) for full onboarding details.
+
+### Isolated Developer Workspaces (Automatic Setup)
+
+New developers do **not** need to run workspace setup commands manually. Open this repository in Google Antigravity, state your workspace owner ID (e.g. `developer-02`), and describe your Mode A (object/character) or Mode B (room/environment) task — Antigravity automatically initializes `workspaces/<owner>/projects/<project>/`, runs the shared core engine, and launches `runtime/server/preview-server.mjs`.
+
+See [`docs/architecture/AUTOMATIC_WORKSPACE_AND_RUNTIME.md`](docs/architecture/AUTOMATIC_WORKSPACE_AND_RUNTIME.md), [`docs/architecture/COMPONENT_LIBRARY_ARCHITECTURE.md`](docs/architecture/COMPONENT_LIBRARY_ARCHITECTURE.md), and [`workspaces/README.md`](workspaces/README.md) for details and optional manual commands.
 
 ---
 
